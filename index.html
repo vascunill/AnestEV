@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación Pre-Anestésica — Cirugía Vascular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2744;
+  --navy2: #1a3a5c;
+  --teal: #0d7377;
+  --teal2: #14a8ae;
+  --teal3: #e0f5f6;
+  --red: #c0392b;
+  --redlt: #fdf2f0;
+  --amber: #b7600a;
+  --amberlt: #fef8f0;
+  --green: #1a6b3c;
+  --greenlt: #eef8f2;
+  --gray: #64748b;
+  --gray2: #94a3b8;
+  --gray3: #e2e8f0;
+  --gray4: #f8fafc;
+  --white: #ffffff;
+  --text: #0f172a;
+  --text2: #334155;
+  --border: #e2e8f0;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #f1f5f9;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--navy);
+  color: white;
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topbar-logo {
+  width: 32px; height: 32px;
+  background: var(--teal);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  letter-spacing: -0.5px;
+}
+.topbar-title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.topbar-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 1px;
+}
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+.btn-topbar {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  transition: all .15s;
+  font-family: inherit;
+}
+.btn-topbar:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); }
+.btn-topbar.primary { background: var(--teal); border-color: var(--teal2); }
+.btn-topbar.primary:hover { background: var(--teal2); }
+
+/* ── LAYOUT ── */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: calc(100vh - 56px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+.sidebar-section {
+  padding: 0 1rem;
+  margin-bottom: 1.5rem;
+}
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--gray2);
+  text-transform: uppercase;
+  padding: 0 .5rem;
+  margin-bottom: 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 13.5px;
+  transition: all .12s;
+  position: relative;
+}
+.nav-item:hover { background: var(--gray4); color: var(--text); }
+.nav-item.active { background: #e8f4f8; color: var(--navy); font-weight: 500; }
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 3px;
+  background: var(--teal);
+  border-radius: 0 2px 2px 0;
+}
+.nav-icon { width: 18px; height: 18px; opacity: 0.6; flex-shrink: 0; }
+.nav-item.active .nav-icon { opacity: 1; }
+.nav-check {
+  margin-left: auto;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray3);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 9px;
+}
+.nav-check.done { background: var(--green); border-color: var(--green); color: white; }
+
+/* Progress bar */
+.progress-wrap { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+.progress-label { font-size: 11px; color: var(--gray); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.progress-bar { height: 4px; background: var(--gray3); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--teal2)); border-radius: 4px; transition: width .4s; }
+
+/* ── MAIN ── */
+.main {
+  padding: 2rem;
+  max-width: 860px;
+}
+
+/* ── STEP HEADER ── */
+.step-header {
+  margin-bottom: 1.5rem;
+}
+.step-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.step-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.step-desc {
+  font-size: 13.5px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--gray3);
+}
+.card-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card-icon.teal { background: var(--teal3); color: var(--teal); }
+.card-icon.red { background: var(--redlt); color: var(--red); }
+.card-icon.amber { background: var(--amberlt); color: var(--amber); }
+.card-icon.green { background: var(--greenlt); color: var(--green); }
+.card-icon.navy { background: #e8f0f8; color: var(--navy); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.card-subtitle { font-size: 12px; color: var(--gray2); margin-top: 1px; }
+
+/* ── FORM ELEMENTS ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.form-full { grid-column: 1 / -1; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  letter-spacing: .01em;
+}
+.field input, .field select, .field textarea {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color .12s, box-shadow .12s;
+  outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13,115,119,0.1);
+}
+.field textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+.field-hint { font-size: 11px; color: var(--gray2); }
+
+/* ── CHECKBOX GROUP ── */
+.check-group { display: flex; flex-direction: column; gap: 6px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all .1s;
+}
+.check-item:hover { background: var(--gray4); }
+.check-item.checked { background: #e8f4f8; border-color: #c5dfe8; }
+.check-item input[type=checkbox] { display: none; }
+.check-box {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--gray3);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .1s;
+  background: white;
+  font-size: 11px;
+  color: transparent;
+}
+.check-item.checked .check-box {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+.check-label { font-size: 13.5px; color: var(--text2); line-height: 1.4; }
+.check-pts { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--teal); font-family: 'IBM Plex Mono', monospace; }
+
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+
+/* ── RADIO GROUP ── */
+.radio-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.radio-pill {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all .12s;
+  color: var(--text2);
+  background: white;
+  user-select: none;
+}
+.radio-pill:hover { border-color: var(--teal2); color: var(--teal); }
+.radio-pill.selected { border-color: var(--teal); background: var(--teal3); color: var(--teal); font-weight: 500; }
+.radio-pill.danger.selected { border-color: var(--red); background: var(--redlt); color: var(--red); }
+.radio-pill.amber.selected { border-color: var(--amber); background: var(--amberlt); color: var(--amber); }
+.radio-pill.green.selected { border-color: var(--green); background: var(--greenlt); color: var(--green); }
+
+/* ── SCORE DISPLAY ── */
+.score-strip {
+  display: flex;
+  gap: 10px;
+  margin: 1rem 0;
+}
+.score-box {
+  flex: 1;
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.score-box .val {
+  font-size: 28px;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+  line-height: 1;
+}
+.score-box .lbl { font-size: 11px; color: var(--gray); margin-top: 4px; }
+.score-box.danger { background: var(--redlt); border-color: #f0c0ba; }
+.score-box.danger .val { color: var(--red); }
+.score-box.warning { background: var(--amberlt); border-color: #f0d8b0; }
+.score-box.warning .val { color: var(--amber); }
+.score-box.ok { background: var(--greenlt); border-color: #b8ddc8; }
+.score-box.ok .val { color: var(--green); }
+.score-box.info { background: var(--teal3); border-color: #a0d8dc; }
+.score-box.info .val { color: var(--teal); }
+.score-box.neutral { background: var(--gray4); }
+.score-box.neutral .val { color: var(--text2); }
+
+/* ── RESULT PANEL ── */
+.result-panel {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  margin-top: 1rem;
+}
+.result-header {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.result-header.danger { background: var(--redlt); border-bottom: 1px solid #f0c0ba; }
+.result-header.warning { background: var(--amberlt); border-bottom: 1px solid #f0d8b0; }
+.result-header.ok { background: var(--greenlt); border-bottom: 1px solid #b8ddc8; }
+.result-indicator {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.danger .result-indicator { background: var(--red); }
+.warning .result-indicator { background: var(--amber); }
+.ok .result-indicator { background: var(--green); }
+.result-tier { font-size: 14px; font-weight: 600; }
+.danger .result-tier { color: var(--red); }
+.warning .result-tier { color: var(--amber); }
+.ok .result-tier { color: var(--green); }
+.result-body { padding: 1rem 1.25rem; background: white; }
+.result-desc { font-size: 13.5px; color: var(--text2); margin-bottom: .75rem; }
+
+.exam-list { display: flex; flex-direction: column; gap: 5px; }
+.exam-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.exam-item.req { background: var(--greenlt); color: var(--green); }
+.exam-item.opt { background: var(--amberlt); color: var(--amber); }
+.exam-item.no { background: var(--gray4); color: var(--gray); }
+.exam-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.exam-item.req .exam-dot { background: var(--green); }
+.exam-item.opt .exam-dot { background: var(--amber); }
+.exam-item.no .exam-dot { background: var(--gray3); }
+.exam-name { font-weight: 500; }
+.exam-why { font-size: 11.5px; opacity: 0.8; margin-left: auto; max-width: 200px; text-align: right; line-height: 1.3; }
+
+.evidence-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+  background: var(--navy);
+  color: white;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* ── DEFER CRITERIA ── */
+.defer-box {
+  background: var(--redlt);
+  border: 1.5px solid #f0c0ba;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+.defer-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: .5rem;
+}
+.defer-list { display: flex; flex-direction: column; gap: 4px; }
+.defer-item {
+  font-size: 13px;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+.defer-item::before { content: '⚠'; font-size: 12px; }
+.defer-item.active { font-weight: 600; background: #fce8e4; padding: 5px 8px; border-radius: 5px; }
+
+/* ── DRUG TABLE ── */
+.drug-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.drug-table th {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding: 6px 10px;
+  background: var(--gray4);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.drug-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--gray3);
+  vertical-align: top;
+}
+.drug-table tr:last-child td { border-bottom: none; }
+.drug-name { font-weight: 500; color: var(--text); }
+.drug-class { font-size: 11px; color: var(--gray2); }
+.pill-continue { background: var(--greenlt); color: var(--green); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.pill-suspend { background: var(--redlt); color: var(--red); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.pill-conditional { background: var(--amberlt); color: var(--amber); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.drug-input { width: 100%; padding: 5px 8px; border: 1px solid var(--border); border-radius: 5px; font-size: 13px; font-family: inherit; }
+.drug-input:focus { outline: none; border-color: var(--teal); }
+
+/* ── NOTES ── */
+.notes-area {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.55;
+  transition: border-color .12s;
+  outline: none;
+}
+.notes-area:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,115,119,0.1); }
+.notes-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* ── NAV BUTTONS ── */
+.step-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gray3);
+}
+.btn {
+  padding: 9px 20px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+.btn-secondary { background: var(--white); border: 1px solid var(--border); color: var(--text2); }
+.btn-secondary:hover { border-color: var(--gray); color: var(--text); }
+.btn-primary { background: var(--teal); color: white; }
+.btn-primary:hover { background: var(--teal2); }
+.btn-danger { background: var(--red); color: white; }
+.btn-navy { background: var(--navy); color: white; }
+.btn-navy:hover { background: var(--navy2); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ── STEP SECTIONS ── */
+.step-section { display: none; }
+.step-section.active { display: block; }
+
+/* ── PRINT PREVIEW (step 6) ── */
+.print-preview {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+.print-logo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+.print-hospital { font-size: 11px; color: var(--gray); line-height: 1.5; }
+.print-doc-title { font-size: 18px; font-weight: 700; color: var(--navy); text-align: right; }
+.print-doc-sub { font-size: 11px; color: var(--teal); text-align: right; font-weight: 500; }
+.print-section { margin-bottom: 1rem; }
+.print-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: #e8f0f8;
+  padding: 4px 8px;
+  border-left: 3px solid var(--teal);
+  margin-bottom: 8px;
+}
+.print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 13px; }
+.print-field { display: flex; gap: 6px; padding: 3px 0; border-bottom: 0.5px solid var(--gray3); }
+.print-field-label { color: var(--gray); min-width: 140px; font-size: 12px; }
+.print-field-value { font-weight: 500; color: var(--text); }
+.print-risk-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 4px;
+  letter-spacing: .04em;
+}
+.print-risk-badge.alto { background: var(--redlt); color: var(--red); border: 1px solid #f0c0ba; }
+.print-risk-badge.intermedio { background: var(--amberlt); color: var(--amber); border: 1px solid #f0d8b0; }
+.print-risk-badge.bajo { background: var(--greenlt); color: var(--green); border: 1px solid #b8ddc8; }
+.print-exam-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.print-exam-table th { background: var(--gray4); padding: 5px 8px; text-align: left; font-weight: 600; border: 1px solid var(--gray3); font-size: 11px; }
+.print-exam-table td { padding: 5px 8px; border: 1px solid var(--gray3); }
+.print-exam-table tr.req { background: var(--greenlt); }
+.print-exam-table tr.opt { background: var(--amberlt); }
+.print-notes-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  min-height: 50px;
+  font-size: 13px;
+  color: var(--text2);
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.print-notes-empty { color: var(--gray2); font-style: italic; }
+.print-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--gray2);
+}
+.sign-box {
+  display: flex;
+  gap: 16px;
+  margin-top: 1rem;
+}
+.sign-field {
+  flex: 1;
+  border-top: 1px solid var(--text);
+  padding-top: 4px;
+  font-size: 11px;
+  color: var(--gray);
+  text-align: center;
+}
+
+/* ── ALERTS / INFO BOXES ── */
+.info-box {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  margin-bottom: 10px;
+  border: 1px solid transparent;
+}
+.info-box.info { background: #e8f4fd; border-color: #b8d8f0; color: #1a5276; }
+.info-box.warning { background: var(--amberlt); border-color: #f0d8b0; color: var(--amber); }
+.info-box.danger { background: var(--redlt); border-color: #f0c0ba; color: var(--red); }
+.info-box.success { background: var(--greenlt); border-color: #b8ddc8; color: var(--green); }
+.info-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+/* ── SEPARATOR ── */
+.section-sep { height: 1px; background: var(--gray3); margin: 1.25rem 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 780px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .main { padding: 1rem; }
+  .form-grid, .form-grid-3, .check-grid { grid-template-columns: 1fr; }
+  .score-strip { flex-wrap: wrap; }
+}
+
+/* ── PRINT STYLES ── */
+@media print {
+  .topbar, .sidebar, .step-nav, .btn-topbar { display: none !important; }
+  .layout { display: block; }
+  .main { max-width: 100%; padding: 0; }
+  .step-section { display: none !important; }
+  #step-print { display: block !important; }
+  .print-preview { box-shadow: none; border: none; padding: 0; }
+  body { background: white; }
+}
+
+/* ── TOOLTIP ── */
+.tooltip-wrap { position: relative; display: inline-flex; align-items: center; }
+.tooltip-icon {
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--gray3);
+  color: var(--gray);
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: help;
+  margin-left: 5px;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">Rx</div>
+    <div>
+      <div class="topbar-title">Evaluación Pre-Anestésica — Cirugía Vascular</div>
+      <div class="topbar-sub">Cirugía Vascular HGF</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn-topbar" onclick="resetAll()">Nuevo paciente</button>
+    <button class="btn-topbar primary" onclick="goToStep(6)">Ver hoja para imprimir</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progreso</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Formulario</div>
+      <div class="nav-item active" data-step="1" onclick="goToStep(1)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Datos del paciente
+        <span class="nav-check" id="chk-1">1</span>
+      </div>
+      <div class="nav-item" data-step="2" onclick="goToStep(2)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Cirugía y riesgo
+        <span class="nav-check" id="chk-2">2</span>
+      </div>
+      <div class="nav-item" data-step="3" onclick="goToStep(3)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        RCRI y cardiopulmonar
+        <span class="nav-check" id="chk-3">3</span>
+      </div>
+      <div class="nav-item" data-step="4" onclick="goToStep(4)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        Fármacos
+        <span class="nav-check" id="chk-4">4</span>
+      </div>
+      <div class="nav-item" data-step="5" onclick="goToStep(5)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Exámenes y notas
+        <span class="nav-check" id="chk-5">5</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Resultado</div>
+      <div class="nav-item" data-step="6" onclick="goToStep(6)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Hoja de interconsulta
+        <span class="nav-check" id="chk-6">6</span>
+      </div>
+    </div>
+
+    <!-- Risk summary mini -->
+    <div class="sidebar-section" style="margin-top: auto;">
+      <div id="sidebar-risk-summary" style="display:none; padding: 10px 12px; background: var(--gray4); border-radius: var(--radius); border: 1px solid var(--border);">
+        <div style="font-size:11px; color:var(--gray2); margin-bottom:6px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;">Riesgo actual</div>
+        <div id="sidebar-risk-val" style="font-size:15px; font-weight:600;"></div>
+        <div id="sidebar-rcri-val" style="font-size:12px; color:var(--gray); margin-top:2px;"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ══════════════════════════════════════════════════════════
+         STEP 1 — DATOS DEL PACIENTE
+    ══════════════════════════════════════════════════════════ -->
+    <div class="step-section active" id="step-1">
+      <div class="step-header">
+        <div class="step-num">Paso 1 de 5</div>
+        <div class="step-title">Datos del paciente</div>
+        <div class="step-desc">Identificación y antecedentes clínicos principales.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon teal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div><div class="card-title">Identificación</div><div class="card-subtitle">Datos básicos del paciente</div></div>
+        </div>
+        <div class="form-grid">
+          <div class="field form-full">
+            <label>Nombre completo</label>
+            <input type="text" id="p-nombre" placeholder="Apellido paterno, Apellido materno Nombre/s" oninput="markDirty(1)">
+          </div>
+          <div class="field">
+            <label>RUT</label>
+            <input type="text" id="p-rut" placeholder="12.345.678-9" oninput="markDirty(1)">
+          </div>
+          <div class="field">
+            <label>Fecha de nacimiento</label>
+            <input type="date" id="p-fdn" oninput="calcEdad()">
+          </div>
+          <div class="field">
+            <label>Edad calculada</label>
+            <input type="text" id="p-edad" placeholder="Se calcula automáticamente" readonly style="background:var(--gray4); color:var(--gray);">
+          </div>
+          <div class="field">
+            <label>Sexo biológico</label>
+            <select id="p-sexo" onchange="markDirty(1)">
+              <option value="">— seleccionar —</option>
+              <option>Masculino</option>
+              <option>Femenino</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon amber">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+          </div>
+          <div><div class="card-title">Antecedentes mórbidos</div><div class="card-subtitle">Marque todas las condiciones presentes</div></div>
+        </div>
+        <div class="check-grid">
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-hta"><span class="check-box"></span><span class="check-label">HTA crónica</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-dm2"><span class="check-box"></span><span class="check-label">Diabetes mellitus tipo 2</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-dm1"><span class="check-box"></span><span class="check-label">Diabetes mellitus tipo 1 / insulinodependiente</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-ic"><span class="check-box"></span><span class="check-label">Cardiopatía isquémica conocida</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-icc"><span class="check-box"></span><span class="check-label">Insuficiencia cardíaca (ICC / disfunción ventricular)</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-acv"><span class="check-box"></span><span class="check-label">ACV / TIA previo</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-erc"><span class="check-box"></span><span class="check-label">Enfermedad renal crónica</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-epoc"><span class="check-box"></span><span class="check-label">EPOC / Enfermedad pulmonar crónica</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-fa"><span class="check-box"></span><span class="check-label">Fibrilación / Flutter auricular</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-dlp"><span class="check-box"></span><span class="check-label">Dislipidemia</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-neo"><span class="check-box"></span><span class="check-label">Neoplasia activa o en tratamiento</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="co-hipot"><span class="check-box"></span><span class="check-label">Hipotiroidismo</span></label>
+        </div>
+        <div class="section-sep"></div>
+        <div class="check-grid">
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="hx-tbq"><span class="check-box"></span><span class="check-label">Tabaquismo activo</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="hx-extbq"><span class="check-box"></span><span class="check-label">Ex tabaquista</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="hx-oh"><span class="check-box"></span><span class="check-label">Consumo de alcohol (riesgo o dependencia)</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="hx-obe"><span class="check-box"></span><span class="check-label">Obesidad (IMC ≥ 30)</span></label>
+        </div>
+        <div class="section-sep"></div>
+        <div class="field">
+          <label>Otros antecedentes mórbidos relevantes</label>
+          <textarea id="p-otros-morbidos" class="notes-area" placeholder="Ej: Linfoma en remisión, monorreno, colostomía por cáncer colorrectal, cirugías previas relevantes..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon navy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div><div class="card-title">Estado funcional basal</div><div class="card-subtitle">Capacidad de ejercicio en las últimas 2 semanas</div></div>
+        </div>
+        <div style="margin-bottom:10px; font-size:13px; color:var(--gray);">¿Puede el paciente realizar las siguientes actividades sin disnea ni angina?</div>
+        <div class="check-group">
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f-comer"><span class="check-box"></span><span class="check-label">Comer, vestirse, caminar dentro de la casa (1-2 METs)</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f-plano"><span class="check-box"></span><span class="check-label">Caminar en plano a 5-6 km/h, trabajo de oficina (3-4 METs)</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f-escal"><span class="check-box"></span><span class="check-label">Subir un piso de escaleras, caminar en plano rápido (4+ METs)</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f-duro"><span class="check-box"></span><span class="check-label">Correr en plano, trabajo físico intenso, deportes (7+ METs)</span></label>
+          <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" id="f-noevalua"><span class="check-box"></span><span class="check-label">No evaluable por dolor isquémico / inmovilización / amputación</span></label>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <div></div>
+        <button class="btn btn-primary" onclick="goToStep(2)">Siguiente: Cirugía y riesgo →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         STEP 2 — CIRUGÍA Y RIESGO
+    ══════════════════════════════════════════════════════════ -->
+    <div class="step-section" id="step-2">
+      <div class="step-header">
+        <div class="step-num">Paso 2 de 5</div>
+        <div class="step-title">Tipo de cirugía y estratificación de riesgo</div>
+        <div class="step-desc">El tipo de cirugía determina la vía clínica y los exámenes mínimos obligatorios.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon teal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div><div class="card-title">Procedimiento quirúrgico</div><div class="card-subtitle">Seleccione el tipo de cirugía planificada</div></div>
+        </div>
+        <div class="field" style="margin-bottom:1rem">
+          <label>Tipo de cirugía</label>
+          <select id="sx-tipo" onchange="updateSxRisk()">
+            <option value="">— seleccionar —</option>
+            <optgroup label="Cirugía Aórtica">
+              <option value="aaa-open">AAA — Reparación abierta (Open Repair)</option>
+              <option value="aaa-evar">AAA — EVAR (Endoprótesis aorto-ilíaca)</option>
+              <option value="aorta-toracica-tevar">Aorta torácica — TEVAR</option>
+              <option value="aorta-toracoabdominal">Aorta toracoabdominal — Reparación abierta / F/BEVAR</option>
+              <option value="bypass-aortobifemoral">Bypass aorto-bifemoral</option>
+            </optgroup>
+            <optgroup label="Carótida y Troncos Supraaórticos">
+              <option value="cea">Endarterectomía carotídea (CEA)</option>
+              <option value="stent-carotideo">Stent carotídeo (CAS)</option>
+            </optgroup>
+            <optgroup label="Miembros Inferiores">
+              <option value="bypass-fempop">Bypass fémoro-poplíteo</option>
+              <option value="bypass-distal">Bypass fémoro-distal / tibial</option>
+              <option value="aneurisma-popliteo">Aneurisma poplíteo — Reparación</option>
+              <option value="trombectomia">Trombectomía / Embolectomía arterial</option>
+              <option value="endovascular-mi">Angioplastia / Stent miembros inferiores</option>
+            </optgroup>
+            <optgroup label="Cirugía Venosa">
+              <option value="safenectomia">Safenectomía interna/externa</option>
+              <option value="cx-venosa-mayor">Cirugía venosa mayor (trombectomía venosa, etc.)</option>
+            </optgroup>
+            <optgroup label="Otras">
+              <option value="reparacion-vascular">Reparación vascular / Aneurisma periférico</option>
+              <option value="amputacion">Amputación mayor (muslo/pierna)</option>
+              <option value="otro">Otro / No especificado</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label>Diagnóstico principal / indicación quirúrgica</label>
+          <textarea id="sx-diagnostico" class="notes-area" placeholder="Ej: AAA infrarenal 6.2 cm con anatomía favorable para EVAR. HTA, ex fumador. Clasificación Prioridad 1."></textarea>
+        </div>
+        <div class="form-grid" style="margin-top:12px">
+          <div class="field">
+            <label>Cirujano a cargo</label>
+            <input type="text" id="sx-cirujano" placeholder="Dr./Dra.">
+          </div>
+          <div class="field">
+            <label>Fecha tentativa de cirugía</label>
+            <input type="date" id="sx-fecha">
+          </div>
+          <div class="field">
+            <label>Prioridad GES / LEQ</label>
+            <select id="sx-prioridad">
+              <option value="">— seleccionar —</option>
+              <option>Prioridad 1 (urgente)</option>
+              <option>Prioridad 2 (prioritario)</option>
+              <option>Prioridad 3 (electivo)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Código prestación</label>
+            <input type="text" id="sx-codigo" placeholder="Ej: 1703007">
+          </div>
+        </div>
+      </div>
+
+      <!-- RISK LEVEL DISPLAY -->
+      <div class="card" id="risk-display-card" style="display:none">
+        <div class="card-header">
+          <div class="card-icon red">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div><div class="card-title">Clasificación de riesgo perioperatorio</div><div class="card-subtitle">Según ACC/AHA 2024</div></div>
+        </div>
+        <div id="risk-content"></div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="goToStep(1)">← Anterior</button>
+        <button class="btn btn-primary" onclick="goToStep(3)">Siguiente: RCRI y cardiopulmonar →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         STEP 3 — RCRI Y EVALUACIÓN CARDIOPULMONAR
+    ══════════════════════════════════════════════════════════ -->
+    <div class="step-section" id="step-3">
+      <div class="step-header">
+        <div class="step-num">Paso 3 de 5</div>
+        <div class="step-title">RCRI y evaluación cardiopulmonar</div>
+        <div class="step-desc">Índice de Lee Revisado + factores adicionales. Determina necesidad de ecocardiograma y evaluación especialista.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon red">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div><div class="card-title">RCRI — Índice de Riesgo Cardíaco Revisado (Lee)</div><div class="card-subtitle">Lee et al, Circulation 1999 · Validado ACC/AHA 2024 · 1 punto por factor</div></div>
+        </div>
+        <div class="info-box info">
+          <span class="info-icon">ℹ</span>
+          <span>La <strong>cirugía de alto riesgo</strong> se asigna automáticamente según el tipo de cirugía seleccionado en el paso anterior.</span>
+        </div>
+        <div class="check-group">
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()" id="rcri-item-1">
+            <input type="checkbox" id="rcri-cx-alto" disabled>
+            <span class="check-box" id="rcri-box-1"></span>
+            <span class="check-label">Cirugía de alto riesgo (aórtica, torácica, vascular periférica mayor) <span class="evidence-tag">A</span></span>
+            <span class="check-pts">+1</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="rcri-ci">
+            <span class="check-box"></span>
+            <span class="check-label">Cardiopatía isquémica conocida (IAM previo, angina, prueba positiva, stent coronario) <span class="evidence-tag">A</span></span>
+            <span class="check-pts">+1</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="rcri-icc">
+            <span class="check-box"></span>
+            <span class="check-label">Insuficiencia cardíaca congestiva / disfunción ventricular documentada <span class="evidence-tag">A</span></span>
+            <span class="check-pts">+1</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="rcri-acv">
+            <span class="check-box"></span>
+            <span class="check-label">ACV o TIA previo <span class="evidence-tag">A</span></span>
+            <span class="check-pts">+1</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="rcri-dm-ins">
+            <span class="check-box"></span>
+            <span class="check-label">Diabetes mellitus insulinodependiente (insulina de forma crónica) <span class="evidence-tag">A</span></span>
+            <span class="check-pts">+1</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="rcri-crea">
+            <span class="check-box"></span>
+            <span class="check-label">Creatinina preoperatoria > 2.0 mg/dL (o diálisis crónica) <span class="evidence-tag">A</span></span>
+            <span class="check-pts">+1</span>
+          </label>
+        </div>
+
+        <div class="score-strip" id="rcri-score-strip" style="margin-top:1rem">
+          <div class="score-box neutral" id="sc-rcri">
+            <div class="val" id="val-rcri">0</div>
+            <div class="lbl">RCRI score</div>
+          </div>
+          <div class="score-box neutral" id="sc-mace">
+            <div class="val" id="val-mace">—</div>
+            <div class="lbl">Riesgo MACE 30d</div>
+          </div>
+          <div class="score-box neutral" id="sc-eco">
+            <div class="val" id="val-eco" style="font-size:16px;">—</div>
+            <div class="lbl">Ecocardiograma</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon amber">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div><div class="card-title">Señales de alarma cardiopulmonar</div><div class="card-subtitle">Factores adicionales que modifican la indicación de exámenes</div></div>
+        </div>
+        <div class="check-group">
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="flag-ecg">
+            <span class="check-box"></span>
+            <span class="check-label">ECG con cambios isquémicos nuevos o no interpretados (T invertida, ST deprimido)</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="flag-soplo">
+            <span class="check-box"></span>
+            <span class="check-label">Soplo cardíaco no estudiado (posible valvulopatía)</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="flag-disnea">
+            <span class="check-box"></span>
+            <span class="check-label">Disnea de esfuerzo sin etiología clara documentada</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="flag-hta-sev">
+            <span class="check-box"></span>
+            <span class="check-label">HTA severa no controlada > 180/110 mmHg</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="flag-eco-ant">
+            <span class="check-box"></span>
+            <span class="check-label">Ecocardiograma previo con FE desconocida o realizado hace > 2 años</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="flag-epoc-sev">
+            <span class="check-box"></span>
+            <span class="check-label">EPOC moderado-severo o VEF1 < 70% en espirometría previa</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()">
+            <input type="checkbox" id="flag-apnea">
+            <span class="check-box"></span>
+            <span class="check-label">Apnea obstructiva del sueño (AOS) sin tratamiento</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Criterios de diferimiento -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon red">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          </div>
+          <div><div class="card-title">Criterios para diferir la cirugía electiva</div><div class="card-subtitle">ACC/AHA 2024 Clase I — Marque si alguno está presente</div></div>
+        </div>
+        <div class="check-group">
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()" style="border-left: 3px solid #f0c0ba;">
+            <input type="checkbox" id="dif-iam">
+            <span class="check-box"></span>
+            <span class="check-label" style="color:var(--red)">IAM o SCA en los últimos 60 días</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()" style="border-left: 3px solid #f0c0ba;">
+            <input type="checkbox" id="dif-angina">
+            <span class="check-box"></span>
+            <span class="check-label" style="color:var(--red)">Angina inestable activa</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()" style="border-left: 3px solid #f0c0ba;">
+            <input type="checkbox" id="dif-icc-desc">
+            <span class="check-box"></span>
+            <span class="check-label" style="color:var(--red)">ICC descompensada (CF III-IV NYHA, edema pulmonar agudo)</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()" style="border-left: 3px solid #f0c0ba;">
+            <input type="checkbox" id="dif-arritmia">
+            <span class="check-box"></span>
+            <span class="check-label" style="color:var(--red)">Arritmia severa no controlada (FA con RVR > 110, BAV completo, TV)</span>
+          </label>
+          <label class="check-item" onclick="toggleCheck(this); calcRCRI()" style="border-left: 3px solid #f0c0ba;">
+            <input type="checkbox" id="dif-ao-sev">
+            <span class="check-box"></span>
+            <span class="check-label" style="color:var(--red)">Estenosis aórtica severa sintomática no tratada</span>
+          </label>
+        </div>
+        <div id="defer-warning" style="display:none; margin-top:10px" class="info-box danger">
+          <span class="info-icon">⛔</span>
+          <span><strong>DIFERIR CIRUGÍA ELECTIVA.</strong> Se detectaron uno o más criterios de diferimiento. El paciente debe ser evaluado y estabilizado antes de proceder. Notificar al cirujano a cargo y derivar a cardiología.</span>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="goToStep(2)">← Anterior</button>
+        <button class="btn btn-primary" onclick="goToStep(4)">Siguiente: Fármacos →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         STEP 4 — FÁRMACOS
+    ══════════════════════════════════════════════════════════ -->
+    <div class="step-section" id="step-4">
+      <div class="step-header">
+        <div class="step-num">Paso 4 de 5</div>
+        <div class="step-title">Fármacos perioperatorios</div>
+        <div class="step-desc">Registro de medicamentos habituales con indicación de manejo perioperatorio basado en evidencia.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon teal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <div><div class="card-title">Medicamentos habituales</div><div class="card-subtitle">Registre los fármacos del paciente y el manejo recomendado</div></div>
+        </div>
+
+        <div class="info-box info" style="margin-bottom:1rem">
+          <span class="info-icon">ℹ</span>
+          <div>Las recomendaciones de manejo son orientativas según ACC/AHA 2024, ESA 2022 y SVS 2023. La decisión final es del equipo tratante. <strong>Siempre consulte con el cirujano</strong> en caso de antiagregantes y anticoagulantes.</div>
+        </div>
+
+        <table class="drug-table">
+          <thead>
+            <tr>
+              <th>Fármaco / Grupo</th>
+              <th>¿El paciente lo usa?</th>
+              <th>Dosis / Presentación</th>
+              <th>Manejo periop. recomendado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="drug-name">Betabloqueadores</div><div class="drug-class">bisoprolol, carvedilol, atenolol, metoprolol</div></td>
+              <td><select class="drug-input" id="dr-bb-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-bb-dosis" placeholder="ej: bisoprolol 5mg/día"></td>
+              <td><span class="pill-continue">CONTINUAR</span> <span class="evidence-tag">A·I</span><div style="font-size:11px;color:var(--gray);margin-top:3px">No suspender. Rebote puede precipitar isquemia</div></td>
+            </tr>
+            <tr>
+              <td><div class="drug-name">Estatinas</div><div class="drug-class">atorvastatina, rosuvastatina, simvastatina</div></td>
+              <td><select class="drug-input" id="dr-stat-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-stat-dosis" placeholder="ej: atorvastatina 40mg/día"></td>
+              <td><span class="pill-continue">CONTINUAR / INICIAR</span> <span class="evidence-tag">A·I</span><div style="font-size:11px;color:var(--gray);margin-top:3px">Si no tiene: iniciar 2-4 sem antes. Reduce MACE</div></td>
+            </tr>
+            <tr>
+              <td><div class="drug-name">IECA / ARA-II</div><div class="drug-class">enalapril, losartán, ramipril, valsartán</div></td>
+              <td><select class="drug-input" id="dr-ieca-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-ieca-dosis" placeholder="ej: losartán 50mg/día"></td>
+              <td><span class="pill-conditional">SUSPENDER 24-48h</span> <span class="evidence-tag">B·IIb</span><div style="font-size:11px;color:var(--gray);margin-top:3px">Hipotensión refractaria intraop</div></td>
+            </tr>
+            <tr>
+              <td><div class="drug-name">Calcioantagonistas</div><div class="drug-class">amlodipino, nifedipino, diltiazem</div></td>
+              <td><select class="drug-input" id="dr-ca-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-ca-dosis" placeholder="ej: amlodipino 5mg/día"></td>
+              <td><span class="pill-continue">CONTINUAR</span> <span class="evidence-tag">B·IIa</span><div style="font-size:11px;color:var(--gray);margin-top:3px">Mantener hasta el día de cirugía</div></td>
+            </tr>
+            <tr>
+              <td><div class="drug-name">AAS (aspirina)</div><div class="drug-class">100mg, 500mg</div></td>
+              <td><select class="drug-input" id="dr-aas-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-aas-dosis" placeholder="ej: AAS 100mg/día"></td>
+              <td><span class="pill-continue">GENERALMENTE CONTINUAR</span> <span class="evidence-tag">B·IIa</span><div style="font-size:11px;color:var(--gray);margin-top:3px">Consultar cirujano. CEA: NO suspender</div></td>
+            </tr>
+            <tr>
+              <td><div class="drug-name">Clopidogrel / Ticagrelor / Prasugrel</div><div class="drug-class">Antiplaquetarios P2Y12</div></td>
+              <td><select class="drug-input" id="dr-clopi-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-clopi-dosis" placeholder="ej: clopidogrel 75mg/día"></td>
+              <td><span class="pill-conditional">CONSULTAR CIRUJANO</span> <span class="evidence-tag">B·IIa</span><div style="font-size:11px;color:var(--gray);margin-top:3px">Suspender 5-7d si riesgo hemorrágico alto</div></td>
+            </tr>
+            <tr>
+              <td><div class="drug-name">Anticoagulantes orales</div><div class="drug-class">warfarina, rivaroxabán, apixabán, dabigatrán</div></td>
+              <td><select class="drug-input" id="dr-aco-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-aco-dosis" placeholder="ej: rivaroxabán 20mg/día"></td>
+              <td><span class="pill-suspend">REQUIERE PLAN</span> <span class="evidence-tag">A·I</span><div style="font-size:11px;color:var(--gray);margin-top:3px">Puente HBPM si warfarina+alto riesgo trombótico</div></td>
+            </tr>
+            <tr>
+              <td><div class="drug-name">Metformina</div><div class="drug-class">biguanida oral</div></td>
+              <td><select class="drug-input" id="dr-metf-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-metf-dosis" placeholder="ej: metformina 850mg c/12h"></td>
+              <td><span class="pill-conditional">SUSPENDER 24-48h</span> <span class="evidence-tag">C·IIa</span><div style="font-size:11px;color:var(--gray);margin-top:3px">Si uso de contraste o riesgo hipoperfusión renal</div></td>
+            </tr>
+            <tr>
+              <td><div class="drug-name">Insulina</div><div class="drug-class">NPH, glargina, aspart, lispro</div></td>
+              <td><select class="drug-input" id="dr-ins-usa"><option value="">—</option><option>Sí</option><option>No</option></select></td>
+              <td><input class="drug-input" id="dr-ins-dosis" placeholder="ej: insulina glargina 20U nocturna"></td>
+              <td><span class="pill-conditional">AJUSTE SEGÚN PROTOCOLO</span> <span class="evidence-tag">A·I</span><div style="font-size:11px;color:var(--gray);margin-top:3px">Ver protocolo insulina perioperatorio del servicio</div></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="section-sep"></div>
+        <div class="field">
+          <label>Otros medicamentos relevantes</label>
+          <textarea class="notes-area" id="dr-otros" placeholder="Ej: levotiroxina (continuar), amiodarona (continuar, notificar anestesia), omeprazol, etc."></textarea>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label>Alergias medicamentosas documentadas</label>
+          <input type="text" id="p-alergias" placeholder="Ej: AAS — urticaria, penicilina — anafilaxia. Ninguna conocida.">
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="goToStep(3)">← Anterior</button>
+        <button class="btn btn-primary" onclick="goToStep(5)">Siguiente: Exámenes y notas →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         STEP 5 — EXÁMENES Y NOTAS
+    ══════════════════════════════════════════════════════════ -->
+    <div class="step-section" id="step-5">
+      <div class="step-header">
+        <div class="step-num">Paso 5 de 5</div>
+        <div class="step-title">Exámenes y resultados</div>
+        <div class="step-desc">Protocolo recomendado, resultados disponibles y archivos adjuntos para el anestesiólogo.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon green">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div><div class="card-title">Exámenes preoperatorios recomendados</div><div class="card-subtitle">Generados según protocolo. Ingrese los resultados disponibles en cada uno.</div></div>
+        </div>
+        <div id="exam-recommendations">
+          <div class="info-box info">
+            <span class="info-icon">ℹ</span>
+            <span>Complete los pasos anteriores para generar las recomendaciones de exámenes.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTADOS DE EXÁMENES DISPONIBLES -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon teal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div><div class="card-title">Resultados de exámenes disponibles</div><div class="card-subtitle">Ingrese los valores que ya tenga — se incluirán en la hoja de interconsulta</div></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Hemoglobina (g/dL)</label>
+            <input type="text" id="res-hb" placeholder="ej: 12.4">
+          </div>
+          <div class="field">
+            <label>Hematocrito (%)</label>
+            <input type="text" id="res-hcto" placeholder="ej: 37">
+          </div>
+          <div class="field">
+            <label>Plaquetas (×10³/µL)</label>
+            <input type="text" id="res-plt" placeholder="ej: 210">
+          </div>
+          <div class="field">
+            <label>Leucocitos (×10³/µL)</label>
+            <input type="text" id="res-leu" placeholder="ej: 8.2">
+          </div>
+          <div class="field">
+            <label>Creatinina (mg/dL)</label>
+            <input type="text" id="res-crea" placeholder="ej: 1.2">
+          </div>
+          <div class="field">
+            <label>TFGe (mL/min/1.73m²)</label>
+            <input type="text" id="res-tfge" placeholder="ej: 65">
+          </div>
+          <div class="field">
+            <label>BUN / Nitrógeno ureico</label>
+            <input type="text" id="res-bun" placeholder="ej: 18">
+          </div>
+          <div class="field">
+            <label>Glicemia en ayunas (mg/dL)</label>
+            <input type="text" id="res-gli" placeholder="ej: 142">
+          </div>
+          <div class="field">
+            <label>HbA1c (%)</label>
+            <input type="text" id="res-hba1c" placeholder="ej: 7.4">
+          </div>
+          <div class="field">
+            <label>Na / K (mEq/L)</label>
+            <input type="text" id="res-elp" placeholder="ej: Na 138 / K 4.1">
+          </div>
+          <div class="field">
+            <label>INR / TP</label>
+            <input type="text" id="res-inr" placeholder="ej: INR 1.1 / TP 13s">
+          </div>
+          <div class="field">
+            <label>PCR (mg/L)</label>
+            <input type="text" id="res-pcr" placeholder="ej: 12">
+          </div>
+        </div>
+
+        <div class="section-sep"></div>
+        <div style="font-size:12px; font-weight:600; color:var(--text2); margin-bottom:10px; letter-spacing:.02em; text-transform:uppercase;">Marcadores cardíacos</div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Troponina T/I ultrasensible (ng/L)</label>
+            <input type="text" id="res-trop" placeholder="ej: Trop-I: 8 ng/L (normal <16)">
+          </div>
+          <div class="field">
+            <label>ProBNP / BNP (pg/mL)</label>
+            <input type="text" id="res-bnp" placeholder="ej: NT-proBNP: 420 pg/mL">
+          </div>
+        </div>
+
+        <div class="section-sep"></div>
+        <div style="font-size:12px; font-weight:600; color:var(--text2); margin-bottom:10px; letter-spacing:.02em; text-transform:uppercase;">Imágenes y función cardiopulmonar</div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Ecocardiograma — Fecha y FE (%)</label>
+            <input type="text" id="res-eco" placeholder="ej: Eco 08/2024: FE 52%, HVI leve, sin valvulopatía">
+          </div>
+          <div class="field">
+            <label>Espirometría — VEF1 / CVF</label>
+            <input type="text" id="res-espiro" placeholder="ej: VEF1 68%, CVF 78%, patrón obstructivo leve">
+          </div>
+          <div class="field">
+            <label>Radiografía tórax</label>
+            <input type="text" id="res-rx" placeholder="ej: Cardiomegalia leve. Sin congestión. Sin masas.">
+          </div>
+          <div class="field">
+            <label>ECG — Hallazgos</label>
+            <input type="text" id="res-ecg" placeholder="ej: RS 72 lpm. Eje normal. Sin alteraciones ST.">
+          </div>
+          <div class="field form-full">
+            <label>Otros exámenes / resultados relevantes</label>
+            <textarea class="notes-area" id="res-otros" placeholder="ej: AngioTAC: AAA infrarenal 6.2cm, anatomía favorable EVAR. Doppler carotídeo: estenosis ACI izq 75%.&#10;Perfil lipídico: Col total 210, LDL 138, HDL 38, TG 195."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCHIVOS ADJUNTOS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon amber">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </div>
+          <div><div class="card-title">Archivos adjuntos</div><div class="card-subtitle">Adjunte imágenes de exámenes, ECG, informes de eco, etc. (JPG, PNG, PDF)</div></div>
+        </div>
+
+        <div id="upload-area" style="border: 2px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center; cursor: pointer; transition: all .15s; background: var(--gray4);"
+          ondragover="event.preventDefault(); this.style.borderColor='var(--teal)'; this.style.background='var(--teal3)'"
+          ondragleave="this.style.borderColor='var(--border)'; this.style.background='var(--gray4)'"
+          ondrop="handleDrop(event)"
+          onclick="document.getElementById('file-input').click()">
+          <div style="font-size:28px; margin-bottom:8px; color:var(--gray2)">📎</div>
+          <div style="font-size:14px; color:var(--text2); font-weight:500; margin-bottom:4px">Arrastre archivos aquí o haga clic para seleccionar</div>
+          <div style="font-size:12px; color:var(--gray2)">JPG, PNG, PDF — hasta 10 MB por archivo</div>
+          <input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="handleFiles(this.files)">
+        </div>
+
+        <div id="file-list" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn-secondary" onclick="goToStep(4)">← Anterior</button>
+        <button class="btn btn-navy" onclick="goToStep(6)">Generar hoja de interconsulta →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         STEP 6 — HOJA DE INTERCONSULTA (IMPRIMIBLE)
+    ══════════════════════════════════════════════════════════ -->
+    <div class="step-section" id="step-print">
+      <div class="step-header">
+        <div class="step-title">Hoja de Interconsulta Pre-Anestésica</div>
+        <div class="step-desc">Vista previa de impresión. Use el botón para imprimir o generar PDF.</div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-bottom:1rem; align-items:center">
+        <button class="btn btn-navy" onclick="window.print()">
+          🖨 Imprimir / Guardar PDF
+        </button>
+        <button class="btn btn-secondary" onclick="goToStep(1)">← Volver al formulario</button>
+        <button class="btn btn-secondary" onclick="resetAll()">Nuevo paciente</button>
+      </div>
+
+      <div class="print-preview" id="print-area">
+        <!-- HEADER -->
+        <div class="print-logo-row">
+          <div class="print-hospital">
+            <strong>Cirugía Vascular HGF</strong><br>
+            Interconsulta a Anestesiología
+          </div>
+          <div>
+            <div class="print-doc-title">EVALUACIÓN PRE-ANESTÉSICA</div>
+            <div class="print-doc-sub">Cirugía Vascular · Protocolo Basado en Evidencia</div>
+            <div style="font-size:11px; color:var(--gray); text-align:right; margin-top:4px" id="pr-fecha-gen">Fecha: —</div>
+          </div>
+        </div>
+
+        <!-- IDENTIFICACIÓN -->
+        <div class="print-section">
+          <div class="print-section-title">Identificación del paciente</div>
+          <div class="print-grid">
+            <div class="print-field"><span class="print-field-label">Nombre:</span><span class="print-field-value" id="pr-nombre">—</span></div>
+            <div class="print-field"><span class="print-field-label">RUT:</span><span class="print-field-value" id="pr-rut">—</span></div>
+            <div class="print-field"><span class="print-field-label">Edad / Sexo:</span><span class="print-field-value" id="pr-edad-sexo">—</span></div>
+          </div>
+        </div>
+
+        <!-- CIRUGÍA -->
+        <div class="print-section">
+          <div class="print-section-title">Cirugía planificada</div>
+          <div class="print-grid">
+            <div class="print-field"><span class="print-field-label">Procedimiento:</span><span class="print-field-value" id="pr-sx">—</span></div>
+            <div class="print-field"><span class="print-field-label">Cirujano:</span><span class="print-field-value" id="pr-cirujano">—</span></div>
+            <div class="print-field"><span class="print-field-label">Fecha tentativa:</span><span class="print-field-value" id="pr-fecha-sx">—</span></div>
+            <div class="print-field"><span class="print-field-label">Prioridad:</span><span class="print-field-value" id="pr-prioridad">—</span></div>
+          </div>
+          <div class="print-field" style="margin-top:6px"><span class="print-field-label">Diagnóstico/indicación:</span></div>
+          <div class="print-notes-box" id="pr-diagnostico" style="margin-top:4px; min-height:36px"></div>
+        </div>
+
+        <!-- RIESGO -->
+        <div class="print-section">
+          <div class="print-section-title">Estratificación de riesgo perioperatorio</div>
+          <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:8px">
+            <div>Riesgo quirúrgico: <span id="pr-risk-badge" class="print-risk-badge">—</span></div>
+            <div style="font-size:13px">RCRI score: <strong id="pr-rcri-val">—</strong>/6 &nbsp; Riesgo MACE: <strong id="pr-mace-val">—</strong></div>
+            <div style="font-size:13px">METs: <strong id="pr-mets-val">—</strong></div>
+          </div>
+          <div id="pr-antecedentes" style="font-size:13px; color:var(--text2); line-height:1.6"></div>
+        </div>
+
+        <!-- DIFERIMIENTO -->
+        <div id="pr-defer-section" style="display:none" class="print-section">
+          <div class="print-section-title" style="border-left-color:var(--red); background:var(--redlt); color:var(--red)">⚠ CRITERIOS DE DIFERIMIENTO PRESENTES</div>
+          <div id="pr-defer-list" style="font-size:13px; color:var(--red); line-height:1.8; padding:6px 8px; background:var(--redlt); border-radius:var(--radius)"></div>
+        </div>
+
+        <!-- EXÁMENES -->
+        <div class="print-section">
+          <div class="print-section-title">Exámenes preoperatorios recomendados</div>
+          <table class="print-exam-table" id="pr-exam-table">
+            <thead><tr><th style="width:30%">Examen</th><th style="width:40%">Indicación / Justificación</th><th style="width:15%">Evidencia</th><th style="width:15%">Estado</th></tr></thead>
+            <tbody id="pr-exam-body"><tr><td colspan="4" style="color:var(--gray2); font-style:italic">Completar formulario para generar lista</td></tr></tbody>
+          </table>
+        </div>
+
+        <!-- FÁRMACOS -->
+        <div class="print-section">
+          <div class="print-section-title">Manejo farmacológico perioperatorio</div>
+          <table class="print-exam-table" id="pr-drug-table">
+            <thead><tr><th>Fármaco</th><th>Dosis habitual</th><th>Manejo perioperatorio</th></tr></thead>
+            <tbody id="pr-drug-body"><tr><td colspan="3" style="color:var(--gray2); font-style:italic">Completar sección de fármacos</td></tr></tbody>
+          </table>
+          <div style="font-size:12px; color:var(--gray); margin-top:6px"><strong>Alergias:</strong> <span id="pr-alergias">No registradas</span></div>
+        </div>
+
+        <!-- RESULTADOS DE EXÁMENES -->
+        <div class="print-section">
+          <div class="print-section-title">Resultados de exámenes disponibles</div>
+          <div id="pr-exam-results" style="font-size:13px; color:var(--text2);">
+            <div class="print-grid" id="pr-results-grid"></div>
+            <div style="margin-top:8px" id="pr-results-otros"></div>
+          </div>
+        </div>
+
+        <!-- FIRMA -->
+        <div class="sign-box">
+          <div class="sign-field">Nombre y firma médico evaluador<br><span style="font-size:10px; color:var(--gray2)">(Interno/Médico Cirugía Vascular)</span></div>
+          <div class="sign-field">Timbre y firma anestesiólogo<br><span style="font-size:10px; color:var(--gray2)">(Evaluación pre-anestésica)</span></div>
+          <div class="sign-field">Fecha evaluación pre-anestésica</div>
+        </div>
+
+        <div class="print-footer">
+          <span>Protocolo basado en: ACC/AHA 2024 Perioperative Guidelines · ESA/ESC 2022 · SVS 2023 · ESVS 2023</span>
+          <span id="pr-footer-date">—</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+
+const SX_DATA = {
+  'aaa-open': { label: 'AAA — Reparación abierta (Open Repair)', risk: 'alto', mace: '>5%', proto: 1 },
+  'aaa-evar': { label: 'AAA — EVAR (Endoprótesis aorto-ilíaca)', risk: 'alto', mace: '3-5%', proto: 2 },
+  'aorta-toracica-tevar': { label: 'Aorta torácica — TEVAR', risk: 'alto', mace: '>5%', proto: 2 },
+  'aorta-toracoabdominal': { label: 'Aorta toracoabdominal — Reparación abierta/F-BEVAR', risk: 'alto', mace: '>8%', proto: 1 },
+  'bypass-aortobifemoral': { label: 'Bypass aorto-bifemoral', risk: 'alto', mace: '>5%', proto: 4 },
+  'cea': { label: 'Endarterectomía carotídea (CEA)', risk: 'intermedio', mace: '1-5%', proto: 3 },
+  'stent-carotideo': { label: 'Stent carotídeo (CAS)', risk: 'intermedio', mace: '1-5%', proto: 3 },
+  'bypass-fempop': { label: 'Bypass fémoro-poplíteo', risk: 'alto', mace: '>5%', proto: 4 },
+  'bypass-distal': { label: 'Bypass fémoro-distal / tibial', risk: 'alto', mace: '>5%', proto: 4 },
+  'aneurisma-popliteo': { label: 'Aneurisma poplíteo — Reparación', risk: 'intermedio', mace: '1-5%', proto: 4 },
+  'trombectomia': { label: 'Trombectomía / Embolectomía arterial', risk: 'intermedio', mace: '1-5%', proto: 4 },
+  'endovascular-mi': { label: 'Angioplastia / Stent miembros inferiores', risk: 'intermedio', mace: '1-3%', proto: 4 },
+  'safenectomia': { label: 'Safenectomía interna/externa', risk: 'bajo', mace: '<1%', proto: 5 },
+  'cx-venosa-mayor': { label: 'Cirugía venosa mayor', risk: 'intermedio', mace: '1-3%', proto: 5 },
+  'reparacion-vascular': { label: 'Reparación vascular / Aneurisma periférico', risk: 'intermedio', mace: '1-3%', proto: 4 },
+  'amputacion': { label: 'Amputación mayor', risk: 'alto', mace: '>5%', proto: 4 },
+  'otro': { label: 'Otro', risk: 'intermedio', mace: '1-3%', proto: 4 },
+};
+
+const PROTO_EXAMS = {
+  1: [ // AAA open
+    { name: 'Hemograma completo', ind: 'Anemia preop aumenta mortalidad x2 en cx aórtica', ev: 'A·I', req: true },
+    { name: 'Coagulación (TP, TTPK, INR)', ind: 'Heparinización intraop + riesgo hemorragia masiva', ev: 'A·I', req: true },
+    { name: 'Electrolitos (Na, K, Cl)', ind: 'Uso IECA/ARA-II, riesgo arritmia. K<3.0 o >5.5 → diferir', ev: 'A·I', req: true },
+    { name: 'Función renal (BUN, Crea, TFGe)', ind: 'ERC es factor RCRI. Clampe aórtico agrava función renal', ev: 'A·I', req: true },
+    { name: 'Glicemia en ayunas + HbA1c', ind: 'DM frecuente. HbA1c>8.5%→infección. Obj HbA1c<8%', ev: 'A·I', req: true },
+    { name: 'Perfil hepático', ind: 'Tabaquismo hepatotóxico; modifica metab. anestésicos', ev: 'B·IIa', req: false },
+    { name: 'Grupo y Rh + reservar 4U GR', ind: 'Transfusión en ~50% cirugías aórticas abiertas', ev: 'A·I', req: true },
+    { name: 'ECG 12 derivaciones', ind: 'Arritmias, isquemia silente, HVI, alteraciones ST previas', ev: 'A·I', req: true },
+    { name: 'Ecocardiograma transtorácico (ETT)', ind: 'Obligatorio en cx aórtica. FE guía tipo anestesia y vasopresores', ev: 'A·I', req: true },
+    { name: 'Radiografía tórax PA+L', ind: 'Cardiomegalia, congestión, EPOC, masa pulmonar incidental', ev: 'B·IIa', req: false },
+    { name: 'Espirometría', ind: 'Tabaquismo/EPOC. VEF1<70% predictor complicaciones pulm.', ev: 'A·I', req: true },
+    { name: 'Evaluación cardiológica + test funcional (si RCRI≥3 o METs<4)', ind: 'Descartar isquemia activa, cuantificar reserva coronaria', ev: 'A·I', req: false },
+  ],
+  2: [ // EVAR/TEVAR
+    { name: 'Hemograma completo', ind: 'Anemia preop. Objetivo Hb>10 g/dL', ev: 'A·I', req: true },
+    { name: 'Coagulación (TP, TTPK, INR)', ind: 'Heparinización intraop. ACO o hepatopatía', ev: 'A·I', req: true },
+    { name: 'Función renal (Crea + TFGe)', ind: 'Contraste yodado 30-100mL. Riesgo AKI contraste', ev: 'A·I', req: true },
+    { name: 'Electrolitos (Na, K)', ind: 'Manejo heparinización y reposición volumen', ev: 'A·I', req: true },
+    { name: 'Glicemia + HbA1c', ind: 'DM aumenta riesgo infección protésica', ev: 'A·I', req: true },
+    { name: 'ECG 12 derivaciones', ind: 'FA frecuente. Cardiopatía isquémica en esta población', ev: 'A·I', req: true },
+    { name: 'Ecocardiograma (si no hay reciente <12m)', ind: 'Función ventricular guía tipo anestesia (local vs general)', ev: 'A·I', req: true },
+    { name: 'Grupo y Rh + reservar 2U GR', ind: 'Conversión a cx abierta en 3-5% de EVAR', ev: 'A·I', req: true },
+    { name: 'Función hepática', ind: 'Metabolismo de contraste y anestésicos', ev: 'B·IIa', req: false },
+    { name: 'Protocolo nefroprotección contraste (si TFGe<60)', ind: 'NaCl 0.9% 1mL/kg/h x6h pre + post. ESUR 2023', ev: 'A·I', req: false },
+  ],
+  3: [ // CEA
+    { name: 'Hemograma', ind: 'Anemia, policitemia (factor ACV). Trombocitopenia en DAPT', ev: 'A·I', req: true },
+    { name: 'Coagulación (TP, TTPK, INR)', ind: 'Pacientes en ACO. INR<1.5 el día de cirugía', ev: 'A·I', req: true },
+    { name: 'Función renal', ind: 'ERC como comorbilidad. Ajuste de fármacos', ev: 'A·I', req: true },
+    { name: 'Glicemia + HbA1c', ind: 'DM factor de riesgo ACV perioperatorio', ev: 'A·I', req: true },
+    { name: 'ECG 12 derivaciones', ind: 'Descartar FA (causa embólica). Cardiopatía asociada', ev: 'A·I', req: true },
+    { name: 'Perfil lipídico', ind: 'Estatinas obligatorias en toda estenosis carotídea', ev: 'A·I', req: true },
+    { name: 'NIHSS / Examen neurológico documentado', ind: 'Documentar déficit basal. Obligatorio ESVS 2023', ev: 'A·I', req: true },
+    { name: 'AngioTAC / Doppler carotídeo reciente (<3m)', ind: 'Confirmar estenosis, morfología placa, anatomía cervical', ev: 'A·I', req: true },
+    { name: 'Ecocardiograma (si FA, soplo o FE desconocida)', ind: 'Fuente cardioembólica del ACV. Guía anticoagulación', ev: 'B·IIa', req: false },
+  ],
+  4: [ // Bypass MMII / CLTI
+    { name: 'Hemograma', ind: 'Anemia crónica frecuente. Leucocitosis sugiere infección activa', ev: 'A·I', req: true },
+    { name: 'PCR + VHS', ind: 'Infección activa en isquemia crítica (úlcera/necrosis)', ev: 'A·I', req: true },
+    { name: 'Coagulación', ind: 'Anticoagulación intraop. Trombofilia en jóvenes', ev: 'A·I', req: true },
+    { name: 'Función renal (Crea + TFGe)', ind: 'ERC prevalente en DM+HTA. Riesgo AKI hipoperfusión', ev: 'A·I', req: true },
+    { name: 'Glicemia + HbA1c', ind: 'Hiperglicemia >300+cetosis: diferir. Obj HbA1c<8%', ev: 'A·I', req: true },
+    { name: 'Perfil lipídico', ind: 'Estatinas alta intensidad obligatorias en CLTI', ev: 'A·I', req: true },
+    { name: 'ECG 12 derivaciones', ind: 'Alto riesgo cardiopatía isquémica silente en DM', ev: 'A·I', req: true },
+    { name: 'Ecocardiograma transtorácico', ind: 'METs no evaluables por dolor. FE guía plan anestésico', ev: 'A·I', req: true },
+    { name: 'Troponina ultrasensible', ind: 'Descartar IAMSEST silente en DM. Baseline cardíaco', ev: 'A·I', req: true },
+    { name: 'Radiografía tórax', ind: 'EPOC frecuente. Planificación ventilación postop', ev: 'B·IIa', req: false },
+    { name: 'ABI / Registro segmentario', ind: 'Documentar severidad isquemia. Línea de base postop', ev: 'A·I', req: true },
+    { name: 'Hemocultivos + cultivo herida (si infección activa)', ind: 'Antes de ATB empírica en isquemia con sobreinfección', ev: 'A·I', req: false },
+  ],
+  5: [ // Venoso
+    { name: 'Eco Doppler venoso MMII', ind: 'Mapear safena, confirmar insuficiencia, descartar TVP activa', ev: 'A·I', req: true },
+    { name: 'ECG (si ≥45 años o HTA o cardiopatía)', ind: 'NICE 2023: detectar arritmias, HVI, bloqueos en ≥45a', ev: 'A·I', req: false },
+    { name: 'Hemograma (si síntomas de anemia o riesgo)', ind: 'NICE 2023: solo si indicación clínica. No de rutina', ev: 'B·IIa', req: false },
+    { name: 'Coagulación (si ACO, hepatopatía, TVP previa)', ind: 'No de rutina. Solo con indicación clínica específica', ev: 'A·I', req: false },
+    { name: 'Glicemia (si DM o factores de riesgo)', ind: 'Solo si indicado. No de rutina en jóvenes sanos', ev: 'B·IIa', req: false },
+  ],
+};
+
+const MACE_BY_RCRI = { 0:'<1%', 1:'1-2%', 2:'~5%', 3:'>10%', 4:'>15%', 5:'>15%', 6:'>15%' };
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let currentStep = 1;
+const completedSteps = new Set();
+
+// ═══════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function goToStep(n) {
+  document.querySelectorAll('.step-section').forEach(s => s.classList.remove('active'));
+  const target = n === 6 ? 'step-print' : 'step-' + n;
+  const el = document.getElementById(target);
+  if (el) el.classList.add('active');
+  currentStep = n;
+
+  document.querySelectorAll('.nav-item[data-step]').forEach(item => {
+    item.classList.toggle('active', parseInt(item.dataset.step) === n);
+  });
+
+  if (n === 5) buildExamRecommendations();
+  if (n === 6) buildPrintPreview();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════════════════════
+function updateProgress() {
+  const filled = completedSteps.size;
+  const pct = Math.round((filled / 5) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function markDirty(step) {
+  completedSteps.add(step);
+  const chk = document.getElementById('chk-' + step);
+  if (chk) { chk.classList.add('done'); chk.textContent = '✓'; }
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════════════
+// CHECKBOX HELPERS
+// ═══════════════════════════════════════════════════════════
+function toggleCheck(label) {
+  const cb = label.querySelector('input[type=checkbox]');
+  if (cb && !cb.disabled) {
+    cb.checked = !cb.checked;
+    label.classList.toggle('checked', cb.checked);
+    const box = label.querySelector('.check-box');
+    if (box) box.textContent = cb.checked ? '✓' : '';
+  }
+  markDirty(currentStep);
+}
+
+function setCheck(id, val) {
+  const cb = document.getElementById(id);
+  if (!cb) return;
+  cb.checked = val;
+  const label = cb.closest('.check-item');
+  if (label) {
+    label.classList.toggle('checked', val);
+    const box = label.querySelector('.check-box');
+    if (box) box.textContent = val ? '✓' : '';
+  }
+}
+
+function isChecked(id) {
+  const el = document.getElementById(id);
+  return el ? el.checked : false;
+}
+
+// ═══════════════════════════════════════════════════════════
+// AGE CALC
+// ═══════════════════════════════════════════════════════════
+function calcEdad() {
+  const fdn = document.getElementById('p-fdn').value;
+  if (!fdn) return;
+  const bd = new Date(fdn);
+  const today = new Date();
+  let age = today.getFullYear() - bd.getFullYear();
+  if (today.getMonth() < bd.getMonth() || (today.getMonth() === bd.getMonth() && today.getDate() < bd.getDate())) age--;
+  document.getElementById('p-edad').value = age + ' años';
+  markDirty(1);
+}
+
+// ═══════════════════════════════════════════════════════════
+// SURGERY RISK
+// ═══════════════════════════════════════════════════════════
+function updateSxRisk() {
+  const val = document.getElementById('sx-tipo').value;
+  const card = document.getElementById('risk-display-card');
+  const content = document.getElementById('risk-content');
+  markDirty(2);
+
+  if (!val || !SX_DATA[val]) { card.style.display = 'none'; return; }
+
+  const d = SX_DATA[val];
+  card.style.display = 'block';
+
+  const colors = { alto: ['var(--redlt)', 'var(--red)', '#f0c0ba'], intermedio: ['var(--amberlt)', 'var(--amber)', '#f0d8b0'], bajo: ['var(--greenlt)', 'var(--green)', '#b8ddc8'] };
+  const [bg, fg, border] = colors[d.risk] || colors.bajo;
+
+  const labels = { alto: 'RIESGO ALTO (>3% MACE a 30 días)', intermedio: 'RIESGO INTERMEDIO (1-3% MACE a 30 días)', bajo: 'RIESGO BAJO (<1% MACE a 30 días)' };
+  const descs = {
+    alto: 'Cirugía de alto riesgo según ACC/AHA 2024. La evaluación cardíaca completa es mandatoria independientemente de la capacidad funcional. El RCRI y la evaluación cardiológica son herramientas esenciales en este escenario.',
+    intermedio: 'Riesgo perioperatorio intermedio. Se aplica el algoritmo RCRI + METs para determinar si se requiere evaluación cardiológica adicional.',
+    bajo: 'Cirugía de bajo riesgo. Exámenes preoperatorios según guías NICE 2023: solo los indicados clínicamente. No solicitar exámenes de rutina sin justificación.'
+  };
+
+  content.innerHTML = `
+    <div style="padding:.75rem 1rem; background:${bg}; border-radius:8px; border:1px solid ${border}; margin-bottom:.75rem">
+      <div style="font-size:14px; font-weight:600; color:${fg}">${labels[d.risk]}</div>
+      <div style="font-size:13px; color:var(--text2); margin-top:4px">${descs[d.risk]}</div>
+    </div>
+    <div class="score-strip">
+      <div class="score-box ${d.risk === 'bajo' ? 'ok' : d.risk === 'intermedio' ? 'warning' : 'danger'}">
+        <div class="val">${d.risk.toUpperCase()}</div>
+        <div class="lbl">Clasificación</div>
+      </div>
+      <div class="score-box info">
+        <div class="val">${d.mace}</div>
+        <div class="lbl">MACE estimado 30d</div>
+      </div>
+    </div>`;
+
+  // Auto-set RCRI high-risk surgery checkbox
+  const isHighRisk = d.risk === 'alto';
+  const rcriCb = document.getElementById('rcri-cx-alto');
+  if (rcriCb) {
+    rcriCb.checked = isHighRisk;
+    const label = rcriCb.closest('.check-item');
+    if (label) {
+      label.classList.toggle('checked', isHighRisk);
+      const box = label.querySelector('.check-box');
+      if (box) box.textContent = isHighRisk ? '✓' : '';
+    }
+    calcRCRI();
+  }
+
+  updateSidebarRisk(d.risk, d.mace);
+}
+
+function updateSidebarRisk(risk, mace) {
+  const wrap = document.getElementById('sidebar-risk-summary');
+  const val = document.getElementById('sidebar-risk-val');
+  const rcri = document.getElementById('sidebar-rcri-val');
+  if (!wrap) return;
+  wrap.style.display = 'block';
+  const colors = { alto: 'var(--red)', intermedio: 'var(--amber)', bajo: 'var(--green)' };
+  val.style.color = colors[risk] || 'var(--text)';
+  val.textContent = risk.charAt(0).toUpperCase() + risk.slice(1);
+  rcri.textContent = 'MACE estimado: ' + mace;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RCRI CALC
+// ═══════════════════════════════════════════════════════════
+function calcRCRI() {
+  const ids = ['rcri-cx-alto', 'rcri-ci', 'rcri-icc', 'rcri-acv', 'rcri-dm-ins', 'rcri-crea'];
+  const score = ids.reduce((s, id) => s + (isChecked(id) ? 1 : 0), 0);
+
+  document.getElementById('val-rcri').textContent = score;
+  document.getElementById('val-mace').textContent = MACE_BY_RCRI[Math.min(score, 6)];
+
+  // Color RCRI
+  const rcriBox = document.getElementById('sc-rcri');
+  const maceBox = document.getElementById('sc-mace');
+  rcriBox.className = 'score-box ' + (score >= 3 ? 'danger' : score >= 2 ? 'warning' : 'ok');
+  maceBox.className = 'score-box ' + (score >= 3 ? 'danger' : score >= 2 ? 'warning' : 'ok');
+
+  // ECO decision
+  const sxVal = document.getElementById('sx-tipo').value;
+  const sxRisk = sxVal && SX_DATA[sxVal] ? SX_DATA[sxVal].risk : 'bajo';
+  const mets = getMETs();
+  const flags = ['flag-ecg','flag-soplo','flag-disnea','flag-hta-sev','flag-eco-ant'].some(id => isChecked(id));
+  const needEco = score >= 2 || mets === 'poor' || mets === 'unknown' || sxRisk === 'alto' || flags;
+
+  const ecoBox = document.getElementById('sc-eco');
+  ecoBox.className = 'score-box ' + (needEco ? 'danger' : 'ok');
+  document.getElementById('val-eco').textContent = needEco ? 'Requerido' : 'No indic.';
+
+  // Defer criteria
+  const deferIds = ['dif-iam','dif-angina','dif-icc-desc','dif-arritmia','dif-ao-sev'];
+  const anyDefer = deferIds.some(id => isChecked(id));
+  document.getElementById('defer-warning').style.display = anyDefer ? 'flex' : 'none';
+
+  // Sidebar update
+  const rcriSideEl = document.getElementById('sidebar-rcri-val');
+  if (rcriSideEl) rcriSideEl.textContent = 'RCRI ' + score + '/6 · MACE ' + MACE_BY_RCRI[Math.min(score,6)];
+
+  markDirty(3);
+}
+
+function getMETs() {
+  if (isChecked('f-noevalua')) return 'unknown';
+  if (isChecked('f-duro') || isChecked('f-escal')) return 'good';
+  if (isChecked('f-plano')) return 'ok';
+  if (isChecked('f-comer')) return 'poor';
+  return 'unknown';
+}
+
+function getMETsLabel() {
+  const m = getMETs();
+  const map = { unknown: 'No evaluable', good: '≥7 METs (buena)', ok: '4-6 METs (adecuada)', poor: '1-3 METs (limitada)' };
+  return map[m] || '—';
+}
+
+// ═══════════════════════════════════════════════════════════
+// EXAM RECOMMENDATIONS
+// ═══════════════════════════════════════════════════════════
+function buildExamRecommendations() {
+  const sxVal = document.getElementById('sx-tipo').value;
+  const container = document.getElementById('exam-recommendations');
+
+  if (!sxVal || !SX_DATA[sxVal]) {
+    container.innerHTML = '<div class="info-box warning"><span class="info-icon">⚠</span><span>Seleccione el tipo de cirugía en el paso 2 para generar las recomendaciones.</span></div>';
+    return;
+  }
+
+  const proto = SX_DATA[sxVal].proto;
+  const exams = PROTO_EXAMS[proto] || [];
+  const rcriScore = parseInt(document.getElementById('val-rcri').textContent) || 0;
+  const mets = getMETs();
+  const sxRisk = SX_DATA[sxVal].risk;
+
+  // Check if cardiology eval needed
+  const needCardio = rcriScore >= 3 || mets === 'unknown' || mets === 'poor';
+
+  let html = `<div style="margin-bottom:10px; font-size:13px; color:var(--gray);">
+    Protocolo para: <strong>${SX_DATA[sxVal].label}</strong> · RCRI ${rcriScore}/6 · METs: ${getMETsLabel()}
+  </div>`;
+
+  html += '<div class="exam-list">';
+  exams.forEach(ex => {
+    const cls = ex.req ? 'req' : 'opt';
+    const lbl = ex.req ? 'Obligatorio' : 'Condicional';
+    html += `<div class="exam-item ${cls}">
+      <div class="exam-dot"></div>
+      <div style="flex:1"><span class="exam-name">${ex.name}</span><div style="font-size:12px; opacity:.8; margin-top:2px">${ex.ind}</div></div>
+      <span class="evidence-tag">${ex.ev}</span>
+      <div style="font-size:11px; font-weight:600; min-width:80px; text-align:right">${lbl}</div>
+    </div>`;
+  });
+
+  if (needCardio && sxRisk === 'alto') {
+    html += `<div class="exam-item req">
+      <div class="exam-dot"></div>
+      <div style="flex:1"><span class="exam-name">Evaluación cardiológica + test funcional</span><div style="font-size:12px; opacity:.8; margin-top:2px">RCRI≥3 o METs&lt;4: descartar isquemia, cuantificar reserva coronaria</div></div>
+      <span class="evidence-tag">A·I</span>
+      <div style="font-size:11px; font-weight:600; min-width:80px; text-align:right">Obligatorio</div>
+    </div>`;
+  }
+
+  html += '</div>';
+
+  html += `<div style="margin-top:10px; padding:8px 10px; background:var(--gray4); border-radius:6px; font-size:11.5px; color:var(--gray);">
+    <strong>Leyenda:</strong>
+    <span style="color:var(--green)">■ Obligatorio</span> = indicado según protocolo para este tipo de cirugía (evidencia A·I o B·I) ·
+    <span style="color:var(--amber)">■ Condicional</span> = según comorbilidades del paciente (evidencia B·IIa o C·IIa) ·
+    <strong>Guías:</strong> ACC/AHA 2024 · ESA 2022 · SVS 2023 · ESVS 2023 · NICE 2023
+  </div>`;
+
+  container.innerHTML = html;
+  markDirty(5);
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRINT PREVIEW
+// ═══════════════════════════════════════════════════════════
+function buildPrintPreview() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('es-CL', { year:'numeric', month:'long', day:'numeric' });
+
+  // Date
+  document.getElementById('pr-fecha-gen').textContent = 'Generado: ' + dateStr;
+  document.getElementById('pr-footer-date').textContent = dateStr;
+
+  // Patient
+  const nombre = document.getElementById('p-nombre').value || '— No ingresado —';
+  const rut = document.getElementById('p-rut').value || '—';
+  const edad = document.getElementById('p-edad').value || '—';
+  const sexo = document.getElementById('p-sexo').value || '—';
+
+  document.getElementById('pr-nombre').textContent = nombre;
+  document.getElementById('pr-rut').textContent = rut;
+  document.getElementById('pr-edad-sexo').textContent = edad + ' / ' + sexo;
+
+  // Surgery
+  const sxVal = document.getElementById('sx-tipo').value;
+  const sxLabel = sxVal && SX_DATA[sxVal] ? SX_DATA[sxVal].label : '— No seleccionado —';
+  const cirujano = document.getElementById('sx-cirujano').value || '—';
+  const fechaSx = document.getElementById('sx-fecha').value;
+  const fechaSxFmt = fechaSx ? new Date(fechaSx + 'T12:00').toLocaleDateString('es-CL') : '—';
+  const prioridad = document.getElementById('sx-prioridad').value || '—';
+  const dx = document.getElementById('sx-diagnostico').value || '';
+
+  document.getElementById('pr-sx').textContent = sxLabel;
+  document.getElementById('pr-cirujano').textContent = cirujano;
+  document.getElementById('pr-fecha-sx').textContent = fechaSxFmt;
+  document.getElementById('pr-prioridad').textContent = prioridad;
+  document.getElementById('pr-diagnostico').textContent = dx || '—';
+
+  // Risk
+  const sxRisk = sxVal && SX_DATA[sxVal] ? SX_DATA[sxVal].risk : '—';
+  const sxMace = sxVal && SX_DATA[sxVal] ? SX_DATA[sxVal].mace : '—';
+  const rcri = document.getElementById('val-rcri').textContent;
+  const mace = document.getElementById('val-mace').textContent;
+
+  const badge = document.getElementById('pr-risk-badge');
+  badge.className = 'print-risk-badge ' + sxRisk;
+  badge.textContent = sxRisk.toUpperCase();
+
+  document.getElementById('pr-rcri-val').textContent = rcri + '/6';
+  document.getElementById('pr-mace-val').textContent = mace;
+  document.getElementById('pr-mets-val').textContent = getMETsLabel();
+
+  // Antecedents summary
+  const morbidos = [];
+  const morbMap = {'co-hta':'HTA','co-dm2':'DM2','co-dm1':'DM insulinodependiente','co-ic':'Cardiopatía isquémica','co-icc':'ICC','co-acv':'ACV/TIA','co-erc':'ERC','co-epoc':'EPOC','co-fa':'FA','co-dlp':'Dislipidemia','co-neo':'Neoplasia','co-hipot':'Hipotiroidismo','hx-tbq':'Tabaquismo activo','hx-extbq':'Ex tabaquista','hx-oh':'Alcohol','hx-obe':'Obesidad'};
+  Object.entries(morbMap).forEach(([id, label]) => { if (isChecked(id)) morbidos.push(label); });
+  const otrosMorb = document.getElementById('p-otros-morbidos').value;
+  document.getElementById('pr-antecedentes').innerHTML = morbidos.length
+    ? '<strong>Antecedentes:</strong> ' + morbidos.join(' · ') + (otrosMorb ? ' · ' + otrosMorb : '')
+    : '<span style="color:var(--gray2)">Sin antecedentes registrados</span>';
+
+  // Defer
+  const deferMap = {'dif-iam':'IAM/SCA últimos 60 días','dif-angina':'Angina inestable activa','dif-icc-desc':'ICC descompensada CF III-IV','dif-arritmia':'Arritmia severa no controlada','dif-ao-sev':'Estenosis aórtica severa sintomática'};
+  const deferActive = Object.entries(deferMap).filter(([id]) => isChecked(id)).map(([,l]) => l);
+  const deferSec = document.getElementById('pr-defer-section');
+  if (deferActive.length) {
+    deferSec.style.display = 'block';
+    document.getElementById('pr-defer-list').innerHTML = deferActive.map(d => `⚠ ${d}`).join('<br>');
+  } else {
+    deferSec.style.display = 'none';
+  }
+
+  // Exams table
+  if (sxVal && SX_DATA[sxVal]) {
+    const proto = SX_DATA[sxVal].proto;
+    const exams = PROTO_EXAMS[proto] || [];
+    const rcriInt = parseInt(rcri) || 0;
+    const needCardio = rcriInt >= 3 || getMETs() === 'unknown' || getMETs() === 'poor';
+    let rows = exams.map(ex => `<tr class="${ex.req ? 'req' : 'opt'}">
+      <td>${ex.name}</td>
+      <td>${ex.ind}</td>
+      <td><strong>${ex.ev}</strong></td>
+      <td style="font-weight:600">${ex.req ? '✓ Obligatorio' : '◐ Condicional'}</td>
+    </tr>`).join('');
+    if (needCardio && SX_DATA[sxVal].risk === 'alto') {
+      rows += `<tr class="req"><td>Evaluación cardiológica + test funcional</td><td>RCRI≥3 o METs&lt;4</td><td><strong>A·I</strong></td><td style="font-weight:600">✓ Obligatorio</td></tr>`;
+    }
+    document.getElementById('pr-exam-body').innerHTML = rows;
+  }
+
+  // Drug table
+  const drugs = [
+    { id: 'dr-bb', name: 'Betabloqueadores', rec: 'CONTINUAR hasta día de cirugía', ev: 'A·I' },
+    { id: 'dr-stat', name: 'Estatinas', rec: 'CONTINUAR / INICIAR 2-4 sem antes', ev: 'A·I' },
+    { id: 'dr-ieca', name: 'IECA / ARA-II', rec: 'SUSPENDER 24-48h antes', ev: 'B·IIb' },
+    { id: 'dr-ca', name: 'Calcioantagonistas', rec: 'CONTINUAR', ev: 'B·IIa' },
+    { id: 'dr-aas', name: 'AAS', rec: 'GENERALMENTE CONTINUAR (consultar cirujano)', ev: 'B·IIa' },
+    { id: 'dr-clopi', name: 'Clopidogrel / P2Y12', rec: 'CONSULTAR CIRUJANO (suspender 5-7d si riesgo hemorrágico)', ev: 'B·IIa' },
+    { id: 'dr-aco', name: 'Anticoagulantes orales', rec: 'PLAN ESPECÍFICO. Puente HBPM si indicado', ev: 'A·I' },
+    { id: 'dr-metf', name: 'Metformina', rec: 'SUSPENDER 24-48h antes (si contraste o riesgo renal)', ev: 'C·IIa' },
+    { id: 'dr-ins', name: 'Insulina', rec: 'AJUSTAR según protocolo perioperatorio', ev: 'A·I' },
+  ];
+
+  const drugRows = drugs.filter(d => {
+    const sel = document.getElementById(d.id + '-usa');
+    return sel && sel.value === 'Sí';
+  }).map(d => {
+    const dosis = document.getElementById(d.id + '-dosis');
+    return `<tr><td><strong>${d.name}</strong></td><td>${dosis ? dosis.value || '—' : '—'}</td><td>${d.rec} <span style="font-size:10px; font-family:monospace; background:var(--navy); color:white; padding:1px 4px; border-radius:2px">${d.ev}</span></td></tr>`;
+  }).join('');
+
+  document.getElementById('pr-drug-body').innerHTML = drugRows ||
+    '<tr><td colspan="3" style="color:var(--gray2); font-style:italic">Sin fármacos registrados</td></tr>';
+
+  document.getElementById('pr-alergias').textContent = document.getElementById('p-alergias').value || 'Ninguna registrada';
+
+  // Exam results
+  const resFields = [
+    { id: 'res-hb',     label: 'Hemoglobina' },
+    { id: 'res-hcto',   label: 'Hematocrito' },
+    { id: 'res-plt',    label: 'Plaquetas' },
+    { id: 'res-leu',    label: 'Leucocitos' },
+    { id: 'res-crea',   label: 'Creatinina' },
+    { id: 'res-tfge',   label: 'TFGe' },
+    { id: 'res-bun',    label: 'BUN' },
+    { id: 'res-gli',    label: 'Glicemia' },
+    { id: 'res-hba1c',  label: 'HbA1c' },
+    { id: 'res-elp',    label: 'Na / K' },
+    { id: 'res-inr',    label: 'INR / TP' },
+    { id: 'res-pcr',    label: 'PCR' },
+    { id: 'res-trop',   label: 'Troponina' },
+    { id: 'res-bnp',    label: 'ProBNP / BNP' },
+    { id: 'res-eco',    label: 'Ecocardiograma' },
+    { id: 'res-espiro', label: 'Espirometría' },
+    { id: 'res-rx',     label: 'Rx tórax' },
+    { id: 'res-ecg',    label: 'ECG' },
+  ];
+
+  const filledResults = resFields.filter(f => {
+    const el = document.getElementById(f.id);
+    return el && el.value.trim();
+  });
+
+  const grid = document.getElementById('pr-results-grid');
+  if (filledResults.length) {
+    grid.innerHTML = filledResults.map(f => {
+      const val = document.getElementById(f.id).value.trim();
+      // Highlight cardiac markers
+      const isCardiac = f.id === 'res-trop' || f.id === 'res-bnp';
+      return `<div class="print-field" style="${isCardiac ? 'background:var(--amberlt);padding:4px 6px;border-radius:4px;' : ''}">
+        <span class="print-field-label" style="${isCardiac ? 'font-weight:600;' : ''}">${f.label}${isCardiac ? ' ⚡' : ''}:</span>
+        <span class="print-field-value">${val}</span>
+      </div>`;
+    }).join('');
+  } else {
+    grid.innerHTML = '<span style="color:var(--gray2); font-style:italic; font-size:13px">Sin resultados ingresados</span>';
+  }
+
+  const resOtros = document.getElementById('res-otros') ? document.getElementById('res-otros').value.trim() : '';
+  const otrosEl = document.getElementById('pr-results-otros');
+  if (resOtros) {
+    otrosEl.innerHTML = `<div style="font-size:12px; font-weight:600; color:var(--gray); margin-bottom:4px;">Otros / Imágenes:</div>
+      <div class="print-notes-box" style="min-height:0">${resOtros}</div>`;
+  } else {
+    otrosEl.innerHTML = '';
+  }
+
+  // Attached files list
+  const fileListEl = document.getElementById('file-list');
+  const attachedFiles = uploadedFiles || [];
+  let attachedHtml = '';
+  if (attachedFiles.length) {
+    attachedHtml = `<div class="print-section"><div class="print-section-title">Archivos adjuntos (${attachedFiles.length})</div>
+      <div style="font-size:13px; color:var(--text2);">${attachedFiles.map(f => '📎 ' + f.name).join(' &nbsp;·&nbsp; ')}</div></div>`;
+  }
+  // Insert after results section if slot exists
+  const deferSecRef = document.getElementById('pr-defer-section');
+  let attachSlot = document.getElementById('pr-attach-slot');
+  if (!attachSlot && deferSecRef) {
+    attachSlot = document.createElement('div');
+    attachSlot.id = 'pr-attach-slot';
+    deferSecRef.parentNode.insertBefore(attachSlot, deferSecRef.nextSibling.nextSibling.nextSibling);
+  }
+  if (attachSlot) attachSlot.innerHTML = attachedHtml;
+
+  markDirty(6);
+}
+
+// ═══════════════════════════════════════════════════════════
+// FILE UPLOAD
+// ═══════════════════════════════════════════════════════════
+let uploadedFiles = [];
+
+function handleFiles(files) {
+  Array.from(files).forEach(f => addFile(f));
+}
+
+function handleDrop(event) {
+  event.preventDefault();
+  const ua = document.getElementById('upload-area');
+  ua.style.borderColor = 'var(--border)';
+  ua.style.background = 'var(--gray4)';
+  handleFiles(event.dataTransfer.files);
+}
+
+function addFile(file) {
+  if (file.size > 10 * 1024 * 1024) {
+    alert('El archivo "' + file.name + '" supera los 10 MB permitidos.');
+    return;
+  }
+  uploadedFiles.push(file);
+  renderFileList();
+}
+
+function removeFile(idx) {
+  uploadedFiles.splice(idx, 1);
+  renderFileList();
+}
+
+function renderFileList() {
+  const list = document.getElementById('file-list');
+  if (!uploadedFiles.length) { list.innerHTML = ''; return; }
+  list.innerHTML = uploadedFiles.map((f, i) => {
+    const isImg = f.type.startsWith('image/');
+    const icon = isImg ? '🖼' : '📄';
+    const size = f.size < 1024*1024 ? Math.round(f.size/1024) + ' KB' : (f.size/1024/1024).toFixed(1) + ' MB';
+    return `<div style="display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--gray4); border-radius:8px; border:1px solid var(--border);">
+      <span style="font-size:20px">${icon}</span>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:13px; font-weight:500; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${f.name}</div>
+        <div style="font-size:11px; color:var(--gray2);">${size} · ${f.type || 'archivo'}</div>
+      </div>
+      ${isImg ? `<img id="thumb-${i}" style="width:48px; height:36px; object-fit:cover; border-radius:4px; border:1px solid var(--border);">` : ''}
+      <button onclick="removeFile(${i})" style="background:none; border:none; color:var(--gray2); cursor:pointer; font-size:18px; padding:0 4px; line-height:1;" title="Eliminar">×</button>
+    </div>`;
+  }).join('');
+
+  // Load image thumbnails
+  uploadedFiles.forEach((f, i) => {
+    if (f.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const thumb = document.getElementById('thumb-' + i);
+        if (thumb) thumb.src = e.target.result;
+      };
+      reader.readAsDataURL(f);
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESET
+// ═══════════════════════════════════════════════════════════
+function resetAll() {
+  if (!confirm('¿Comenzar un nuevo paciente? Se perderán todos los datos actuales.')) return;
+  document.querySelectorAll('input[type=text], input[type=date], input[type=email], textarea').forEach(el => el.value = '');
+  document.querySelectorAll('select').forEach(el => el.value = '');
+  document.querySelectorAll('input[type=checkbox]').forEach(el => {
+    el.checked = false;
+    const label = el.closest('.check-item');
+    if (label) {
+      label.classList.remove('checked');
+      const box = label.querySelector('.check-box');
+      if (box) box.textContent = '';
+    }
+  });
+  completedSteps.clear();
+  document.querySelectorAll('.nav-check').forEach((el, i) => {
+    el.classList.remove('done');
+    el.textContent = i + 1;
+  });
+  document.getElementById('risk-display-card').style.display = 'none';
+  document.getElementById('sidebar-risk-summary').style.display = 'none';
+  document.getElementById('val-rcri').textContent = '0';
+  document.getElementById('val-mace').textContent = '—';
+  document.getElementById('val-eco').textContent = '—';
+  ['sc-rcri','sc-mace','sc-eco'].forEach(id => document.getElementById(id).className = 'score-box neutral');
+  document.getElementById('defer-warning').style.display = 'none';
+  uploadedFiles = [];
+  const fl = document.getElementById('file-list');
+  if (fl) fl.innerHTML = '';
+  goToStep(1);
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  // Sync comorbidities from step 1 to RCRI step 3
+  document.getElementById('co-ic').addEventListener('change', () => {
+    setCheck('rcri-ci', document.getElementById('co-ic').checked);
+    calcRCRI();
+  });
+  document.getElementById('co-icc').addEventListener('change', () => {
+    setCheck('rcri-icc', document.getElementById('co-icc').checked);
+    calcRCRI();
+  });
+  document.getElementById('co-acv').addEventListener('change', () => {
+    setCheck('rcri-acv', document.getElementById('co-acv').checked);
+    calcRCRI();
+  });
+  document.getElementById('co-dm1').addEventListener('change', () => {
+    setCheck('rcri-dm-ins', document.getElementById('co-dm1').checked);
+    calcRCRI();
+  });
+
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('change', () => {
+      const step = currentStep <= 5 ? currentStep : null;
+      if (step) markDirty(step);
+    });
+  });
+
+  updateProgress();
+});
+</script>
+</body>
+</html>
